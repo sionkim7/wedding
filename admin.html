@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>청첩장 관리자</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f4ef; color: #333; font: 14px/1.5 "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px 16px 60px; }
+    h1 { font-size: 20px; margin: 0 0 18px; color: #5a4a32; }
+    .card { background: #fff; border: 1px solid #e6e1d7; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .login { display: flex; gap: 8px; }
+    input { flex: 1; height: 40px; border: 1px solid #ddd; border-radius: 6px; padding: 0 12px; font: inherit; }
+    button, .btn { height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #8b7e5e; color: #fff; font: 600 14px inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .btn--ghost { background: #fff; color: #8b7e5e; border: 1px solid #8b7e5e; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .stat { background: #faf8f3; border-radius: 8px; padding: 12px; }
+    .stat b { display: block; font-size: 22px; color: #5a4a32; }
+    .stat span { font-size: 12px; color: #888; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .bar h2 { font-size: 16px; margin: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #eee; padding: 8px 6px; text-align: left; vertical-align: top; }
+    th { background: #faf8f3; color: #666; font-weight: 600; white-space: nowrap; }
+    td.msg { white-space: pre-line; word-break: break-all; }
+    .muted { color: #999; font-size: 12px; }
+    .err { color: #c0504d; margin: 8px 0 0; }
+    .scroll { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>💌 청첩장 관리자</h1>
+
+    <div class="card" id="loginCard">
+      <form class="login" id="login">
+        <input type="password" id="key" placeholder="관리자 비밀번호" autocomplete="current-password" />
+        <button type="submit">들어가기</button>
+      </form>
+      <p class="err" id="err" hidden></p>
+    </div>
+
+    <div id="dash" hidden>
+      <div class="card">
+        <div class="bar">
+          <h2>요약</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="refresh" class="btn--ghost" type="button">새로고침</button>
+            <button id="download" type="button">엑셀 다운로드</button>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <p class="muted" id="hint"></p>
+      </div>
+
+      <div class="card">
+        <div class="bar"><h2>참석 여부</h2></div>
+        <div class="scroll"><table id="rsvpTable"></table></div>
+      </div>
+
+      <div class="card">
+        <div class="bar"><h2>방명록</h2></div>
+        <div class="scroll"><table id="gbTable"></table></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

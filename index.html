@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>김시온♥이정희 결혼합니다.</title>
+  <meta name="description" content="2027년 2월 27일 토요일 오전 11시 파티움하우스 수원 · 소중한 분들을 초대합니다." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:url" content="https://sionkim7.github.io/wedding/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="김시온♥이정희 결혼합니다." />
+  <meta property="og:description" content="2027년 2월 27일 토요일 오전 11시&#10;파티움하우스 수원&#10;소중한 분들을 초대합니다." />
+  <meta property="og:image" content="https://sionkim7.github.io/wedding/images/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="theme-color" content="#FAF2EA" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Satisfy&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 인트로 -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <div class="intro__text">
+      <span class="intro__line intro__line--1">We are</span>
+      <span class="intro__line intro__line--2">Getting Married</span>
+    </div>
+  </div>
+
+  <button id="musicBtn" class="music-btn" type="button" hidden>
+    <span>Music</span>
+    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path class="music-note" d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path class="music-off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <main id="app" class="page">
+    <!-- 메인 -->
+    <section class="hero">
+      <div class="hero__sparkles" aria-hidden="true"></div>
+      <h1 class="hero__names">
+        <span id="heroGroom">김시온</span>
+        <span id="heroBride">이정희</span>
+      </h1>
+      <div class="hero__frame">
+        <svg viewBox="0 0 300 290" class="hero__svg" role="img" aria-label="신랑 신부 사진">
+          <defs>
+            <clipPath id="heartClip">
+              <path d="M150,272 C110,238 20,178 18,102 C16,46 60,15 100,17 C125,18 143,33 150,54 C157,33 175,18 200,17 C240,15 284,46 282,102 C280,178 190,238 150,272 Z" />
+            </clipPath>
+          </defs>
+          <image href="images/hero.webp" x="14" y="10" width="272" height="279" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip)" />
+          <path class="hero__line" d="M150,272 C110,238 20,178 18,102 C16,46 60,15 100,17 C125,18 143,33 150,54 C157,33 175,18 200,17 C240,15 284,46 282,102 C280,178 190,238 150,272 Z" />
+          <path class="hero__line hero__line--thin" transform="translate(3.5 -2.5) rotate(-1.2 150 150)" d="M150,272 C110,238 20,178 18,102 C16,46 60,15 100,17 C125,18 143,33 150,54 C157,33 175,18 200,17 C240,15 284,46 282,102 C280,178 190,238 150,272 Z" />
+          <g class="hero__deco">
+            <path transform="translate(272 214) scale(1.05)" d="M0,6 C-7,1 -10,-3 -10,-6 C-10,-10 -6,-12 -3.5,-12 C-1.8,-12 -0.6,-11 0,-9.6 C0.6,-11 1.8,-12 3.5,-12 C6,-12 10,-10 10,-6 C10,-3 7,1 0,6 Z" />
+            <path transform="translate(256 242) scale(.75)" d="M0,6 C-7,1 -10,-3 -10,-6 C-10,-10 -6,-12 -3.5,-12 C-1.8,-12 -0.6,-11 0,-9.6 C0.6,-11 1.8,-12 3.5,-12 C6,-12 10,-10 10,-6 C10,-3 7,1 0,6 Z" />
+            <path transform="translate(30 246) scale(.6)" d="M0,6 C-7,1 -10,-3 -10,-6 C-10,-10 -6,-12 -3.5,-12 C-1.8,-12 -0.6,-11 0,-9.6 C0.6,-11 1.8,-12 3.5,-12 C6,-12 10,-10 10,-6 C10,-3 7,1 0,6 Z" />
+          </g>
+          <g class="hero__twinkle" fill="none" stroke-linecap="round">
+            <path d="M16 30 v14 M9 37 h14" />
+            <path d="M286 40 v10 M281 45 h10" />
+          </g>
+        </svg>
+      </div>
+      <p class="hero__date" id="heroDate">2027.02.27.SAT.11:00AM</p>
+      <p class="hero__venue" id="heroVenue">파티움하우스 수원 3층 파티움홀</p>
+    </section>
+
+    <!-- 초대합니다 -->
+    <section class="sec reveal" id="greeting">
+      <h2 class="sec__title">초대합니다</h2>
+      <div class="greeting" id="greetingText"></div>
+      <div class="parents" id="parents"></div>
+    </section>
+
+    <!-- 예식 일정 -->
+    <section class="sec reveal" id="schedule">
+      <h2 class="sec__title sec__title--tight">예식 일정</h2>
+      <p class="sec__sub" id="dateKorean"></p>
+      <div class="cal">
+        <div class="cal__month" id="calMonth"></div>
+        <div class="cal__grid" id="calGrid"></div>
+        <div class="count" id="countdown">
+          <div class="count__cell"><span class="count__label">Day</span><span class="count__num" data-k="d">0</span></div>
+          <span class="count__sep">:</span>
+          <div class="count__cell"><span class="count__label">Hour</span><span class="count__num" data-k="h">0</span></div>
+          <span class="count__sep">:</span>
+          <div class="count__cell"><span class="count__label">Min</span><span class="count__num" data-k="m">0</span></div>
+          <span class="count__sep">:</span>
+          <div class="count__cell"><span class="count__label">Sec</span><span class="count__num" data-k="s">0</span></div>
+        </div>
+      </div>
+      <p class="dday" id="dday"></p>
+    </section>
+
+    <!-- 갤러리 -->
+    <section class="sec sec--gallery reveal" id="gallery">
+      <h2 class="sec__title">갤러리</h2>
+      <div class="gal">
+        <div class="gal__track" id="galTrack"></div>
+        <button class="gal__nav gal__nav--prev" id="galPrev" type="button" aria-label="이전 사진">‹</button>
+        <button class="gal__nav gal__nav--next" id="galNext" type="button" aria-label="다음 사진">›</button>
+      </div>
+      <p class="gal__count" id="galCount">1 / 10</p>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section class="sec reveal" id="location">
+      <h2 class="sec__title sec__title--tight">예식 장소 안내</h2>
+      <p class="loc__hall" id="locHall"></p>
+      <p class="loc__addr"><span id="locAddr"></span>
+        <button class="icon-btn" id="copyAddr" type="button" aria-label="주소 복사">
+          <svg viewBox="0 0 24 24" width="14" height="14"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </p>
+      <div class="map" id="mapWrap">
+        <div id="map" class="map__canvas"></div>
+        <button class="map__lock" id="mapLock" type="button">지도를 눌러 움직일 수 있어요</button>
+      </div>
+      <div class="navi">
+        <a id="naviNaver" target="_blank" rel="noopener">네이버지도</a>
+        <a id="naviTmap">T MAP</a>
+        <a id="naviKakao" target="_blank" rel="noopener">카카오내비</a>
+      </div>
+      <div class="acc" id="transport"></div>
+    </section>
+
+    <!-- 마음 전하실 곳 -->
+    <section class="sec reveal" id="account">
+      <h2 class="sec__title sec__title--soft">마음 전하실 곳</h2>
+      <p class="sec__desc">전해주시는 따뜻한 축하의 마음을<br />오래도록 간직하며<br />행복한 모습으로 보답하며 살겠습니다.</p>
+      <div class="acc" id="accounts"></div>
+    </section>
+
+    <!-- 참석 여부 -->
+    <section class="sec reveal" id="rsvp">
+      <h2 class="sec__title sec__title--soft">참석 여부를 알려주세요</h2>
+      <p class="sec__desc">축하의 마음으로 참석해 주시는 분들을 위해<br />미리 준비하고자 하오니<br />참석 여부를 알려주시면 감사하겠습니다.</p>
+      <form class="rsvp" id="rsvpForm" novalidate>
+        <div class="rsvp__box">
+          <div class="rsvp__field">
+            <p class="rsvp__label">하객 구분 <em>*</em></p>
+            <div class="choice">
+              <label><input type="radio" name="side" value="신랑측" /><span>신랑측</span></label>
+              <label><input type="radio" name="side" value="신부측" /><span>신부측</span></label>
+            </div>
+          </div>
+          <div class="rsvp__field">
+            <p class="rsvp__label">참석 여부 <em>*</em></p>
+            <div class="choice">
+              <label><input type="radio" name="attend" value="참석" /><span>참석</span></label>
+              <label><input type="radio" name="attend" value="미참석" /><span>미참석</span></label>
+            </div>
+          </div>
+          <div class="rsvp__field">
+            <p class="rsvp__label">성함 <em>*</em></p>
+            <input class="input" type="text" name="name" maxlength="20" placeholder="이름을 입력하세요" autocomplete="name" />
+          </div>
+        </div>
+        <button class="btn-primary" type="submit">참석 여부 전달하기</button>
+      </form>
+    </section>
+
+    <!-- 미니미 방명록 -->
+    <section class="sec sec--yard reveal" id="guestbook">
+      <p class="eyebrow">MINIMI GUESTBOOK</p>
+      <h2 class="sec__title sec__title--yard" id="yardTitle">시온♥정희의 미니홈피</h2>
+      <div class="yard" id="yard">
+       <div class="yard__inner">
+        <div class="yard__stage" id="yardStage">
+          <svg class="yard__bg" viewBox="0 0 360 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f3e8"/><stop offset="1" stop-color="#f3f1e2"/></linearGradient>
+              <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3ecc9"/><stop offset="1" stop-color="#d6e4b8"/></linearGradient>
+            </defs>
+            <rect width="360" height="500" fill="url(#sky)"/>
+            <g fill="#fff" stroke="#d7d2c6" stroke-width="1.4">
+              <path d="M40 58 q2-14 16-12 q6-12 20-6 q12-4 14 8 q10 2 6 10 h-54 q-8 0-2-0 z"/>
+              <path d="M262 92 q2-12 14-10 q6-10 18-5 q10-3 12 7 q9 2 5 9 h-46 z"/>
+            </g>
+            <path d="M0 160 Q70 118 150 142 T360 132 V200 H0 Z" fill="#cfe0b4"/>
+            <path d="M0 176 Q90 146 190 164 T360 156 V210 H0 Z" fill="#c4d9a6"/>
+            <g stroke="#bda98c" stroke-width="1.2" fill="none"><path d="M0 96 Q90 138 180 104 Q270 70 360 104"/></g>
+            <g id="bulbs"></g>
+            <rect y="186" width="360" height="314" fill="url(#grass)"/>
+            <g fill="#eef3dc" opacity=".8"><rect y="236" width="360" height="22"/><rect y="292" width="360" height="26"/><rect y="356" width="360" height="30"/><rect y="428" width="360" height="34"/></g>
+            <!-- 나무 -->
+            <g stroke="#5a4632" stroke-width="1.6">
+              <rect x="22" y="150" width="9" height="52" rx="3" fill="#a98463"/>
+              <circle cx="26" cy="138" r="26" fill="#a9c98c"/><circle cx="8" cy="160" r="16" fill="#9bbf7c"/><circle cx="46" cy="156" r="17" fill="#b5d39a"/>
+              <rect x="330" y="156" width="9" height="46" rx="3" fill="#a98463"/>
+              <circle cx="334" cy="146" r="24" fill="#b5d39a"/><circle cx="352" cy="164" r="15" fill="#9bbf7c"/><circle cx="314" cy="164" r="14" fill="#a9c98c"/>
+            </g>
+            <!-- 러그 & 표지판 -->
+            <ellipse cx="180" cy="232" rx="78" ry="17" fill="#fbf4ea" stroke="#d5bfa3" stroke-width="1.6"/>
+            <ellipse cx="180" cy="232" rx="68" ry="12.5" fill="none" stroke="#e8d3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <g id="flowers"></g>
+          </svg>
+          <div class="yard__couple" id="yardCouple"></div>
+          <div class="yard__guests" id="yardGuests"></div>
+          <div class="yard__bubble" id="yardBubble" hidden></div>
+        </div>
+        <button class="yard__btn yard__expand" id="yardExpand" type="button" aria-label="크게 보기">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="yard__btn yard__list" id="yardList" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span id="yardCount">0</span>
+        </button>
+        <button class="yard__arrow yard__arrow--prev" id="yardPrev" type="button" aria-label="이전 마당">‹</button>
+        <button class="yard__arrow yard__arrow--next" id="yardNext" type="button" aria-label="다음 마당">›</button>
+        <p class="yard__page" id="yardPage"></p>
+        <div class="yard__card">
+          <span class="yard__badge">방명록 안내</span>
+          <p class="yard__guide" id="yardGuide">이름과 한마디만 쓰면 바로 들어가요</p>
+          <button class="btn-primary btn-primary--round" id="openMaker" type="button">미니미 만들기</button>
+        </div>
+       </div>
+      </div>
+    </section>
+
+    <!-- 공유 -->
+    <section class="share">
+      <button class="share__btn" id="shareBtn" type="button" aria-label="공유하기">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <span class="share__label">공유하기</span>
+    </section>
+    <footer class="foot">Sion &amp; Jeonghee · 2027.02.27</footer>
+  </main>
+
+  <!-- 미니미 만들기 시트 -->
+  <div class="sheet" id="maker" hidden>
+    <div class="sheet__dim" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="makerTitle">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <h3 id="makerTitle">내 미니미 만들기</h3>
+        <button class="sheet__x" type="button" data-close aria-label="닫기">×</button>
+      </div>
+      <div class="maker">
+        <div class="maker__top">
+          <div class="maker__preview" id="makerPreview">
+            <button class="maker__dice" id="makerDice" type="button" aria-label="랜덤">
+              <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="#fff" stroke="#4b3a2c" stroke-width="1.6"/><circle cx="8.5" cy="8.5" r="1.4" fill="#4b3a2c"/><circle cx="15.5" cy="8.5" r="1.4" fill="#4b3a2c"/><circle cx="12" cy="12" r="1.4" fill="#4b3a2c"/><circle cx="8.5" cy="15.5" r="1.4" fill="#4b3a2c"/><circle cx="15.5" cy="15.5" r="1.4" fill="#4b3a2c"/></svg>
+            </button>
+            <div class="maker__fig" id="makerFig"></div>
+          </div>
+          <div class="maker__fields">
+            <label class="maker__label">이름 <span class="maker__cnt"><b id="nameCnt">0</b>/10</span></label>
+            <input class="input input--soft" id="makerName" maxlength="10" placeholder="이름을 써 주세요" />
+            <label class="maker__label">한마디 (선택) <span class="maker__cnt"><b id="msgCnt">0</b>/60</span></label>
+            <textarea class="input input--soft" id="makerMsg" maxlength="60" rows="2" placeholder="축하 한마디를 남겨 주세요"></textarea>
+          </div>
+        </div>
+        <div class="tabs" id="makerTabs">
+          <button type="button" data-tab="body" class="on">체형</button>
+          <button type="button" data-tab="face">얼굴</button>
+          <button type="button" data-tab="hair">머리</button>
+          <button type="button" data-tab="outfit">옷</button>
+          <button type="button" data-tab="acc">소품</button>
+        </div>
+        <div class="tabpane" id="makerPane"></div>
+        <button class="btn-primary" id="makerSubmit" type="button" disabled>마당에 들어가기</button>
+        <p class="maker__note">이 휴대폰에서 언제든 고칠 수 있어요</p>
+        <button class="maker__delete" id="makerDelete" type="button" hidden>내 미니미 지우기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 방명록 목록 시트 -->
+  <div class="sheet" id="listSheet" hidden>
+    <div class="sheet__dim" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="listTitle">
+      <div class="sheet__grab"></div>
+      <div class="sheet__head">
+        <h3 id="listTitle">방명록</h3>
+        <button class="sheet__x" type="button" data-close aria-label="닫기">×</button>
+      </div>
+      <ul class="gb-list" id="gbList"></ul>
+    </div>
+  </div>
+
+  <!-- 갤러리 크게 보기 -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__x" id="lbClose" type="button" aria-label="닫기">×</button>
+    <div class="lightbox__track" id="lbTrack"></div>
+    <p class="lightbox__count" id="lbCount"></p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/minimi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
