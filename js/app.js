@@ -374,16 +374,14 @@
     });
   }
 
-  /* ---------------- 미니미 방명록 ---------------- */
-  const PER_PAGE = 10;
-  const SLOTS = [
-    [72, 250, 0.6], [288, 250, 0.6],
-    [36, 300, 0.68], [128, 294, 0.68], [232, 294, 0.68], [324, 300, 0.68],
-    [62, 360, 0.76], [146, 354, 0.76], [214, 354, 0.76], [298, 360, 0.76],
-  ];
-  const UNIT = 74; // 미니미 기본 폭 (배경 좌표계)
+  /* ---------------- 미니미 방명록 (넓은 마당) ---------------- */
+  const YW = 1080; // 마당 좌표: 가로 3화면
+  const YH = 500;
+  const AREA = { x0: 26, x1: 1054, y0: 224, y1: 396 };
+  const COUPLE = { x: 540, y: 240 };
+  const UNIT = 74; // 미니미 기본 폭
   const MINE_KEY = "minimi_mine_v1";
-  const gb = { items: [], page: 0, mine: null };
+  const gb = { items: [], mine: null, visible: false };
   try {
     gb.mine = JSON.parse(localStorage.getItem(MINE_KEY) || "null");
   } catch (e) {}
@@ -395,16 +393,37 @@
     } catch (e) {}
   };
   const mineItem = () => gb.mine && gb.items.find((x) => x.id === gb.mine.id);
+  const scaleAt = (y) => 0.56 + ((y - AREA.y0) / (AREA.y1 - AREA.y0)) * 0.26;
+  const clampPos = (p) => ({
+    x: Math.round(Math.min(AREA.x1, Math.max(AREA.x0, p.x))),
+    y: Math.round(Math.min(AREA.y1, Math.max(AREA.y0, p.y))),
+  });
+  const nearCouple = (p) => Math.abs(p.x - COUPLE.x) < 75 && p.y < COUPLE.y + 34;
+  // 신랑신부 자리는 비워 두기
+  const offCouple = (p) => (nearCouple(p) ? { x: p.x, y: COUPLE.y + 36 } : p);
+
+  // 위치를 저장하지 않은 미니미는 id 로 자리를 정함 (누가 봐도 같은 자리)
+  function hashPos(id) {
+    let h = 2166136261;
+    for (const ch of String(id)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    const r1 = ((h >>> 0) % 10007) / 10007;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    const r2 = ((h >>> 0) % 10009) / 10009;
+    const p = { x: AREA.x0 + r1 * (AREA.x1 - AREA.x0), y: AREA.y0 + r2 * (AREA.y1 - AREA.y0) };
+    if (nearCouple(p)) p.y = COUPLE.y + 50 + r2 * 80;
+    return clampPos(p);
+  }
+  const posOf = (raw, id) =>
+    raw && typeof raw.x === "number" && typeof raw.y === "number" ? clampPos(raw) : hashPos(id);
 
   function yardDecor() {
-    // 전구 가랜드
     const bz = (t, a, b, c) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * c;
     const cols = ["#ffe7a3", "#f7c3cf", "#cfe6f6", "#d9efc8"];
     let s = "";
     let k = 0;
     for (const [x0, y0, cx, cy, x1, y1] of [
-      [0, 96, 90, 138, 180, 104],
-      [180, 104, 270, 70, 360, 104],
+      [360, 96, 450, 138, 540, 104],
+      [540, 104, 630, 70, 720, 104],
     ]) {
       for (let t = 0.1; t < 1; t += 0.16) {
         const x = bz(t, x0, cx, x1);
@@ -415,13 +434,12 @@
       }
     }
     $("#bulbs").innerHTML = s;
-    // 잔디 꽃
     let seed = 7;
-    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     const fc = ["#fff", "#f7c3cf", "#fde28a", "#d8c8f0"];
     let f = "";
-    for (let i = 0; i < 26; i++) {
-      const x = 8 + rnd() * 344;
+    for (let i = 0; i < 70; i++) {
+      const x = 8 + rnd() * 1064;
       const y = 200 + rnd() * 290;
       const c = fc[i % 4];
       const r = 2.2 + rnd() * 1.2;
@@ -429,69 +447,81 @@
         r * 0.7
       }" fill="#f2b04f"/></g>`;
     }
-    for (let i = 0; i < 18; i++) {
-      const x = 8 + rnd() * 344;
+    for (let i = 0; i < 50; i++) {
+      const x = 8 + rnd() * 1064;
       const y = 200 + rnd() * 290;
       f += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} l2 -6 l2 6 m-1 0 l3 -5" stroke="#a7c287" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
     }
     $("#flowers").innerHTML = f;
   }
 
-  function mmEl({ cfg, name, x, y, scale, cls = "", data = "" }) {
-    const w = ((UNIT * scale) / 360) * 100;
-    return `<button type="button" class="mm ${cls}" ${data} style="left:${(x / 360) * 100}%;top:${(y / 500) * 100}%;width:${w}%"><span class="mm__name">${esc(
-      name
-    )}</span>${M.svg(cfg)}</button>`;
+  function place(el, p, scale = scaleAt(p.y)) {
+    el.style.left = (p.x / YW) * 100 + "%";
+    el.style.top = (p.y / YH) * 100 + "%";
+    el.style.width = ((UNIT * scale) / YW) * 100 + "%";
+    el.style.zIndex = Math.round(p.y);
+  }
+
+  function mmEl({ cfg, name, p, cls = "", data = "", delay = 0 }) {
+    const w = ((UNIT * scaleAt(p.y)) / YW) * 100;
+    return `<button type="button" class="mm ${cls}" ${data} style="left:${(p.x / YW) * 100}%;top:${(p.y / YH) * 100}%;width:${w}%;z-index:${Math.round(
+      p.y
+    )};--d:${delay}s"><span class="mm__name">${esc(name)}</span><span class="mm__body">${M.svg(cfg)}</span></button>`;
   }
 
   function renderCouple() {
     const nm = `${C.groom.name} · ${C.bride.name}`;
-    const w = ((UNIT * 0.84 * 1.72) / 360) * 100;
-    $("#yardCouple").innerHTML = `<button type="button" class="mm mm--couple" data-couple="1" style="left:${(181 / 360) * 100}%;top:${
-      (238 / 500) * 100
-    }%;width:${w}%"><span class="mm__name">${esc(nm)}</span><span class="mm__pair">${M.svg(M.GROOM)}${M.svg(M.BRIDE)}</span></button>`;
+    const w = ((UNIT * 0.84 * 1.72) / YW) * 100;
+    $("#yardCouple").innerHTML = `<button type="button" class="mm mm--couple" data-couple="1" style="left:${(COUPLE.x / YW) * 100}%;top:${
+      (COUPLE.y / YH) * 100
+    }%;width:${w}%;z-index:${COUPLE.y}"><span class="mm__name">${esc(nm)}</span><span class="mm__pair">${M.svg(M.GROOM)}${M.svg(
+      M.BRIDE
+    )}</span></button>`;
     $("#yardTitle").textContent = `${C.groom.short}♥${C.bride.short}의 미니홈피`;
     $("#yardCouple").dataset.names = nm;
   }
 
-  function pages() {
-    return Math.max(1, Math.ceil(gb.items.length / PER_PAGE));
-  }
-
   function renderYard() {
-    const total = pages();
-    gb.page = Math.min(gb.page, total - 1);
-    const slice = gb.items.slice(gb.page * PER_PAGE, gb.page * PER_PAGE + PER_PAGE);
-    $("#yardGuests").innerHTML = slice
+    $("#yardGuests").innerHTML = gb.items
       .map((it, i) => {
-        const [x, y, s] = SLOTS[i];
         const mine = gb.mine && it.id === gb.mine.id;
-        return mmEl({ cfg: it.avatar, name: it.name, x, y, scale: s, cls: mine ? "mm--mine" : "", data: `data-id="${esc(it.id)}"` });
+        return mmEl({
+          cfg: it.avatar,
+          name: it.name,
+          p: it.pos,
+          cls: mine ? "mm--mine" : "",
+          data: `data-id="${esc(it.id)}"`,
+          delay: -((i * 0.37) % 3.2).toFixed(2),
+        });
       })
       .join("");
-    $("#yardPrev").hidden = gb.page === 0;
-    $("#yardNext").hidden = gb.page >= total - 1;
-    $("#yardPage").textContent = total > 1 ? `${gb.page + 1} / ${total}` : "";
     $("#yardCount").textContent = gb.items.length;
     const mi = mineItem();
-    $("#openMaker").textContent = mi ? "내 미니미 고치기" : "미니미 만들기";
-    $("#yardGuide").textContent = mi ? "내 미니미가 마당에 있어요. 언제든 고칠 수 있어요" : "이름과 한마디만 쓰면 바로 들어가요";
+    $("#openMaker").textContent = mi ? "내 미니미 꾸미기" : "미니미 만들기";
+    $("#yardGuide").textContent = mi ? "잔디를 누르면 걸어가고, 끌어서 옮길 수도 있어요" : "이름과 한마디만 쓰면 바로 들어가요";
     hideBubble();
   }
 
-  function showBubble(btn, title, msg) {
+  // 말풍선을 마당(트랙) 안에서, 지금 보이는 화면 밖으로 나가지 않게
+  function bubbleAt(b, btn) {
+    const track = $("#yardTrack");
     const stage = $("#yardStage");
-    const b = $("#yardBubble");
-    const sr = stage.getBoundingClientRect();
+    const tr = track.getBoundingClientRect();
     const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2 - tr.left;
+    const half = b.offsetWidth / 2;
+    const left = Math.max(stage.scrollLeft + half + 6, Math.min(stage.scrollLeft + stage.clientWidth - half - 6, cx));
+    b.style.left = left + "px";
+    b.style.top = r.top - tr.top + "px";
+    b.style.setProperty("--tail", `${half + (cx - left)}px`);
+  }
+
+  function showBubble(btn, title, msg) {
+    const b = $("#yardBubble");
     b.innerHTML = `<b>${esc(title)}</b>${esc(msg)}`;
     b.hidden = false;
-    const cx = r.left + r.width / 2 - sr.left;
-    const half = b.offsetWidth / 2;
-    const left = Math.max(half + 6, Math.min(sr.width - half - 6, cx));
-    b.style.left = left + "px";
-    b.style.top = r.top - sr.top + "px";
-    b.style.setProperty("--tail", `${half + (cx - left)}px`);
+    bubbleAt(b, btn);
+    $("#yardChat").hidden = true;
     btn.classList.remove("is-hop");
     void btn.offsetWidth;
     btn.classList.add("is-hop");
@@ -501,59 +531,246 @@
     if (b) b.hidden = true;
   }
 
+  // 가끔 하객 머리 위에 한마디가 짧게 떠요
+  function chatter() {
+    setInterval(() => {
+      if (!gb.visible || document.hidden || !$("#yardBubble").hidden) return;
+      const stage = $("#yardStage");
+      const sr = stage.getBoundingClientRect();
+      const els = $$("#yardGuests .mm").filter((el) => {
+        const it = gb.items.find((x) => x.id === el.dataset.id);
+        if (!it || !it.message) return false;
+        const r = el.getBoundingClientRect();
+        return r.left > sr.left + 10 && r.right < sr.right - 10;
+      });
+      if (!els.length) return;
+      const el = els[Math.floor(Math.random() * els.length)];
+      const it = gb.items.find((x) => x.id === el.dataset.id);
+      const c = $("#yardChat");
+      c.hidden = true;
+      void c.offsetWidth;
+      c.textContent = it.message;
+      c.hidden = false;
+      bubbleAt(c, el);
+      clearTimeout(c._t);
+      c._t = setTimeout(() => (c.hidden = true), 2800);
+    }, 4200);
+  }
+
+  /* ----- 내 미니미 옮기기: 끌기 + 잔디 누르면 걸어가기 ----- */
+  let saveTimer = null;
+  function savePos(it) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      if (!gb.mine) return;
+      API.moveGuestbook({ id: gb.mine.id, token: gb.mine.token, x: it.pos.x, y: it.pos.y }).catch(() =>
+        toast("자리를 저장하지 못했어요")
+      );
+    }, 600);
+  }
+
+  let walkTimer = null;
+  function walkTo(el, it, target) {
+    const to = offCouple(clampPos(target));
+    const from = it.pos;
+    const dist = Math.hypot(to.x - from.x, to.y - from.y);
+    if (dist < 3) return;
+    const dur = Math.min(3, Math.max(0.35, dist / 150));
+    el.classList.toggle("is-left", to.x < from.x);
+    el.style.transition = `left ${dur}s linear, top ${dur}s linear, width ${dur}s linear`;
+    el.classList.add("is-walking");
+    hideBubble();
+    place(el, to);
+    it.pos = to;
+    clearTimeout(walkTimer);
+    walkTimer = setTimeout(() => {
+      el.classList.remove("is-walking");
+      el.style.transition = "";
+    }, dur * 1000 + 40);
+    savePos(it);
+  }
+
+  function yardScroll() {
+    const stage = $("#yardStage");
+    const prev = $("#yardPrev");
+    const next = $("#yardNext");
+    const update = () => {
+      prev.hidden = stage.scrollLeft <= 4;
+      next.hidden = stage.scrollLeft >= stage.scrollWidth - stage.clientWidth - 4;
+    };
+    const center = () => {
+      stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+      update();
+    };
+    stage.addEventListener(
+      "scroll",
+      () => {
+        update();
+        if (Math.abs(stage.scrollLeft - (stage.scrollWidth - stage.clientWidth) / 2) > 30) $("#yardHint").classList.add("is-gone");
+        $("#yardChat").hidden = true;
+      },
+      { passive: true }
+    );
+    prev.addEventListener("click", () => stage.scrollBy({ left: -stage.clientWidth * 0.8, behavior: "smooth" }));
+    next.addEventListener("click", () => stage.scrollBy({ left: stage.clientWidth * 0.8, behavior: "smooth" }));
+    window.addEventListener("resize", () => requestAnimationFrame(update));
+    const io = new IntersectionObserver((ents) => (gb.visible = ents.some((e) => e.isIntersecting)), { threshold: 0.2 });
+    io.observe(stage);
+    requestAnimationFrame(center);
+    return { center, update };
+  }
+
+  function scrollToEl(el, smooth = true) {
+    const stage = $("#yardStage");
+    stage.scrollTo({ left: el.offsetLeft - stage.clientWidth / 2, behavior: smooth ? "smooth" : "auto" });
+  }
+
   async function loadGuestbook(focusId) {
     try {
       const r = await API.listGuestbook();
-      gb.items = (r.items || []).map((x) => ({ ...x, avatar: M.sanitize(x.avatar) }));
+      gb.items = (r.items || []).map((x) => ({ ...x, pos: posOf(x.avatar, x.id), avatar: M.sanitize(x.avatar) }));
     } catch (e) {
       console.warn("guestbook load failed", e);
-    }
-    if (gb.mine && !gb.items.some((x) => x.id === gb.mine.id) && gb.items.length) {
-      // 서버에서 지워진 경우
-    }
-    if (focusId) {
-      const idx = gb.items.findIndex((x) => x.id === focusId);
-      if (idx >= 0) gb.page = Math.floor(idx / PER_PAGE);
     }
     renderYard();
     if (focusId) {
       const el = $(`.mm[data-id="${CSS.escape(focusId)}"]`);
       const it = gb.items.find((x) => x.id === focusId);
-      if (el && it) setTimeout(() => showBubble(el, it.name, it.message || "축하해요!"), 350);
+      if (el && it) {
+        scrollToEl(el);
+        setTimeout(() => showBubble(el, it.name, it.message || "축하해요!"), 450);
+      }
     }
+  }
+
+  // 지금 보이는 화면 안의 빈 잔디 자리
+  function spawnPos() {
+    const stage = $("#yardStage");
+    const k = YW / stage.scrollWidth;
+    const lo = Math.max(AREA.x0, (stage.scrollLeft + 40) * k);
+    const hi = Math.min(AREA.x1, (stage.scrollLeft + stage.clientWidth - 40) * k);
+    let best = null;
+    for (let i = 0; i < 24; i++) {
+      const p = clampPos({ x: lo + Math.random() * (hi - lo), y: AREA.y0 + 40 + Math.random() * (AREA.y1 - AREA.y0 - 40) });
+      if (nearCouple(p)) continue;
+      const d = Math.min(9999, ...gb.items.map((it) => Math.hypot(it.pos.x - p.x, (it.pos.y - p.y) * 1.6)));
+      if (!best || d > best.d) best = { p, d };
+    }
+    return best ? best.p : clampPos({ x: (lo + hi) / 2, y: 330 });
   }
 
   function guestbook() {
     yardDecor();
     renderCouple();
     renderYard();
+    const scroller = yardScroll();
     loadGuestbook();
+    chatter();
 
-    $("#yardStage").addEventListener("click", (e) => {
-      const btn = e.target.closest(".mm");
-      if (!btn) return hideBubble();
-      if (btn.dataset.couple) {
-        return showBubble(btn, $("#yardCouple").dataset.names, "저희 결혼해요! 축하해 주셔서 고맙습니다 :)");
+    const stage = $("#yardStage");
+    const track = $("#yardTrack");
+    let drag = null;
+    let justDragged = false;
+
+    stage.addEventListener("pointerdown", (e) => {
+      const el = e.target.closest(".mm--mine");
+      const it = el && mineItem();
+      if (!it) return;
+      drag = { el, it, id: e.pointerId, sx: e.clientX, sy: e.clientY, sl: stage.scrollLeft, k: YW / track.offsetWidth, start: { ...it.pos }, moved: false };
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch (err) {}
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = (e.clientX - drag.sx + (stage.scrollLeft - drag.sl)) * drag.k;
+      const dy = (e.clientY - drag.sy) * drag.k;
+      if (!drag.moved) {
+        if (Math.hypot(dx, dy) < 5) return;
+        drag.moved = true;
+        drag.el.classList.add("is-drag");
+        drag.el.style.transition = "none";
+        hideBubble();
       }
-      const it = gb.items.find((x) => x.id === btn.dataset.id);
-      if (it) showBubble(btn, it.name, it.message || "축하해요!");
+      const p = clampPos({ x: drag.start.x + dx, y: drag.start.y + dy });
+      if (Math.abs(p.x - drag.it.pos.x) > 1) drag.el.classList.toggle("is-left", p.x < drag.it.pos.x);
+      drag.it.pos = p;
+      place(drag.el, p);
+      // 가장자리로 끌면 마당이 따라 움직여요
+      const sr = stage.getBoundingClientRect();
+      if (e.clientX < sr.left + 28) stage.scrollLeft -= 8;
+      else if (e.clientX > sr.right - 28) stage.scrollLeft += 8;
     });
-    $("#yardPrev").addEventListener("click", () => {
-      gb.page = Math.max(0, gb.page - 1);
-      renderYard();
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag;
+      drag = null;
+      d.el.classList.remove("is-drag");
+      d.el.style.transition = "";
+      if (d.moved) {
+        justDragged = true;
+        setTimeout(() => (justDragged = false), 50);
+        const fixed = offCouple(d.it.pos);
+        if (fixed !== d.it.pos) {
+          d.it.pos = fixed;
+          d.el.style.transition = "top .25s ease";
+          place(d.el, fixed);
+        }
+        savePos(d.it);
+      }
+    };
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+
+    let hinted = false;
+    stage.addEventListener("click", (e) => {
+      if (justDragged) return;
+      const btn = e.target.closest(".mm");
+      if (btn) {
+        if (btn.dataset.couple) return showBubble(btn, $("#yardCouple").dataset.names, "저희 결혼해요! 축하해 주셔서 고맙습니다 :)");
+        const it = gb.items.find((x) => x.id === btn.dataset.id);
+        if (it) showBubble(btn, it.name, it.message || "축하해요!");
+        if (btn.classList.contains("mm--mine") && !hinted) {
+          hinted = true;
+          toast("잔디를 누르면 내 미니미가 걸어가요");
+        }
+        return;
+      }
+      const wasOpen = !$("#yardBubble").hidden;
+      hideBubble();
+      const it = mineItem();
+      if (!it || wasOpen) return;
+      const tr = track.getBoundingClientRect();
+      const p = { x: ((e.clientX - tr.left) * YW) / tr.width, y: ((e.clientY - tr.top) * YH) / tr.height };
+      if (p.y < AREA.y0 - 24) return;
+      const el = $(`.mm[data-id="${CSS.escape(it.id)}"]`);
+      if (el) walkTo(el, it, p);
     });
-    $("#yardNext").addEventListener("click", () => {
-      gb.page = Math.min(pages() - 1, gb.page + 1);
-      renderYard();
-    });
+
     const yard = $("#yard");
     $("#yardExpand").addEventListener("click", () => {
+      const ratio = stage.scrollLeft / Math.max(1, stage.scrollWidth - stage.clientWidth);
       const full = yard.classList.toggle("yard--full");
       full ? lock() : unlock();
       hideBubble();
+      requestAnimationFrame(() => {
+        stage.scrollLeft = ratio * (stage.scrollWidth - stage.clientWidth);
+        scroller.update();
+      });
     });
     $("#yardList").addEventListener("click", openList);
     $("#openMaker").addEventListener("click", () => openMaker());
+    $("#gbList").addEventListener("click", (e) => {
+      const li = e.target.closest("li[data-id]");
+      if (!li) return;
+      closeSheet($("#listSheet"));
+      const el = $(`.mm[data-id="${CSS.escape(li.dataset.id)}"]`);
+      const it = gb.items.find((x) => x.id === li.dataset.id);
+      if (!el || !it) return;
+      $("#yard").scrollIntoView({ behavior: "smooth", block: "center" });
+      scrollToEl(el);
+      setTimeout(() => showBubble(el, it.name, it.message || "축하해요!"), 600);
+    });
   }
 
   function openSheet(el) {
@@ -591,7 +808,7 @@
         .map((it) => {
           const d = new Date(it.createdAt);
           const when = isNaN(d) ? "" : `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")}`;
-          return `<li>${M.svg(it.avatar)}<div><div class="who">${esc(it.name)}<span class="when">${when}</span></div><div class="msg">${esc(
+          return `<li data-id="${esc(it.id)}">${M.svg(it.avatar)}<div><div class="who">${esc(it.name)}<span class="when">${when}</span></div><div class="msg">${esc(
             it.message || ""
           )}</div></div></li>`;
         })
@@ -609,6 +826,7 @@
     hair: { key: "hair", list: M.HAIRS, sw: { key: "hairColor", colors: M.HAIR_COLORS } },
     outfit: { key: "outfit", list: M.OUTFITS },
     acc: { key: "acc", list: M.ACCS },
+    pet: { key: "pet", list: M.PETS },
   };
 
   function openMaker() {
@@ -702,14 +920,16 @@
       try {
         let id;
         if (mk.edit && gb.mine) {
-          await API.updateGuestbook({ id: gb.mine.id, token: gb.mine.token, name, message, avatar: mk.cfg });
+          const cur = mineItem();
+          const pos = cur ? cur.pos : spawnPos();
+          await API.updateGuestbook({ id: gb.mine.id, token: gb.mine.token, name, message, avatar: { ...mk.cfg, ...pos } });
           id = gb.mine.id;
           toast("미니미를 고쳤어요");
         } else {
-          const r = await API.createGuestbook({ name, message, avatar: mk.cfg });
+          const r = await API.createGuestbook({ name, message, avatar: { ...mk.cfg, ...spawnPos() } });
           saveMine({ id: r.item.id, token: r.token });
           id = r.item.id;
-          toast("마당에 들어갔어요!");
+          toast("마당에 들어왔어요! 잔디를 누르면 걸어가요");
         }
         closeSheet($("#maker"));
         await loadGuestbook(id);

@@ -35,6 +35,7 @@
     createGuestbook: (d) => post("guestbook.create", d),
     updateGuestbook: (d) => post("guestbook.update", d),
     deleteGuestbook: (d) => post("guestbook.delete", d),
+    moveGuestbook: (d) => post("guestbook.move", d),
     createRsvp: (d) => post("rsvp.create", d),
     adminList: (key) => post("admin.list", { key }),
   };

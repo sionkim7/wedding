@@ -56,11 +56,19 @@
     { id: "veil", label: "면사포", hidden: true },
   ];
 
+  const PETS = [
+    { id: "none", label: "없음" },
+    { id: "dog", label: "강아지" },
+    { id: "cat", label: "고양이" },
+    { id: "bunny", label: "토끼" },
+    { id: "chick", label: "병아리" },
+  ];
+
   const byId = (arr, id) => arr.find((x) => x.id === id) || arr[0];
   const st = `stroke="${OUT}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round"`;
 
   function defaults() {
-    return { body: "basic", face: "smile", skin: 0, hair: "short", hairColor: 0, outfit: "suit", acc: "none" };
+    return { body: "basic", face: "smile", skin: 0, hair: "short", hairColor: 0, outfit: "suit", acc: "none", pet: "none" };
   }
 
   function random() {
@@ -73,6 +81,7 @@
       hairColor: Math.floor(Math.random() * HAIR_COLORS.length),
       outfit: pick(OUTFITS).id,
       acc: pick(ACCS).id,
+      pet: Math.random() < 0.35 ? pick(PETS.slice(1)).id : "none",
     };
   }
 
@@ -89,7 +98,25 @@
         Number.isInteger(c.hairColor) && c.hairColor >= 0 && c.hairColor < HAIR_COLORS.length ? c.hairColor : d.hairColor,
       outfit: ok(OUTFITS, c.outfit) || d.outfit,
       acc: ok(ACCS, c.acc) || d.acc,
+      pet: ok(PETS, c.pet) || d.pet,
     };
+  }
+
+  // 발밑에 따라다니는 반려동물 (원점 = 발 높이)
+  function pet(id) {
+    const eye = (x, y) => `<circle cx="${x}" cy="${y}" r="1.1" fill="${OUT}"/>`;
+    switch (id) {
+      case "dog":
+        return `<path d="M-9,-5 q-4,-4 -2,-8" fill="none" ${st}/><ellipse cx="-2" cy="-5" rx="9" ry="5.5" fill="#e8c497" ${st}/><path d="M-7,-1 v3 M2,-1 v3" ${st}/><circle cx="7" cy="-11" r="6" fill="#e8c497" ${st}/><path d="M3,-15 q-3,1 -2,7 q3,-1 3,-6 Z M11,-15 q3,1 2,7 q-3,-1 -3,-6 Z" fill="#b98a5c" ${st}/>${eye(5.5, -11.5)}${eye(9, -11.5)}<circle cx="7.3" cy="-9" r="1" fill="${OUT}"/>`;
+      case "cat":
+        return `<path d="M-9,-6 q-6,-2 -4,-10 q2,4 3,6" fill="none" ${st}/><ellipse cx="-2" cy="-5" rx="8.5" ry="5.2" fill="#f2ad6b" ${st}/><path d="M-7,-1 v3 M2,-1 v3" ${st}/><path d="M2,-14 l1,-5 l3,3 h3 l3,-3 l1,5 q1,6 -5.5,6.5 q-6.5,-0.5 -5.5,-6.5 Z" fill="#f2ad6b" ${st}/>${eye(5, -12)}${eye(9.5, -12)}<path d="M6.5,-10 q0.8,0.8 1.6,0" fill="none" stroke="${OUT}" stroke-width="1"/>`;
+      case "bunny":
+        return `<circle cx="-9" cy="-6" r="2.6" fill="#fff" ${st}/><ellipse cx="-2" cy="-5" rx="8" ry="5.4" fill="#fffdf8" ${st}/><ellipse cx="4" cy="-22" rx="2.2" ry="6.5" fill="#fffdf8" ${st}/><ellipse cx="9" cy="-21" rx="2.2" ry="6.5" fill="#fffdf8" ${st} transform="rotate(15 9 -21)"/><circle cx="6.5" cy="-11" r="5.6" fill="#fffdf8" ${st}/>${eye(4.8, -11.5)}${eye(8.4, -11.5)}<circle cx="6.6" cy="-9.4" r="0.9" fill="#f08aa0"/>`;
+      case "chick":
+        return `<circle cx="0" cy="-7" r="7" fill="#ffe27a" ${st}/><path d="M6,-8 l4,1.5 l-4,1.5 Z" fill="#f2a33a" stroke="${OUT}" stroke-width="1"/>${eye(3, -9)}<path d="M-3,-6 q-3,1 -4,-2" fill="none" stroke="${OUT}" stroke-width="1.2"/><path d="M-2,0 v2.5 M2,0 v2.5" stroke="#f2a33a" stroke-width="1.6" stroke-linecap="round"/>`;
+      default:
+        return "";
+    }
   }
 
   /* ---------- parts ---------- */
@@ -333,6 +360,8 @@
         break;
     }
 
+    if (c.pet && c.pet !== "none") s += `<g transform="translate(${O.kind === "gown" || O.kind === "hanbok" ? 88 : 84},${footY + 3})">${pet(c.pet)}</g>`;
+
     const cls = opts.className ? ` class="${opts.className}"` : "";
     return `<svg${cls} viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(0,${dy})">${s}</g></svg>`;
   }
@@ -349,7 +378,8 @@
     HAIRS,
     OUTFITS,
     ACCS,
-    GROOM: { body: "tall", face: "smile", skin: 0, hair: "side", hairColor: 0, outfit: "tux", acc: "none" },
-    BRIDE: { body: "basic", face: "happy", skin: 0, hair: "long", hairColor: 0, outfit: "gown", acc: "veil" },
+    PETS,
+    GROOM: { body: "tall", face: "smile", skin: 0, hair: "side", hairColor: 0, outfit: "tux", acc: "none", pet: "none" },
+    BRIDE: { body: "basic", face: "happy", skin: 0, hair: "long", hairColor: 0, outfit: "gown", acc: "veil", pet: "none" },
   };
 })();
