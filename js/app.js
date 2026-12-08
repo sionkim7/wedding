@@ -1011,6 +1011,21 @@
     $$(".reveal").forEach((el) => io.observe(el));
   }
 
+  /* ---------------- 종료 (이 날짜부터 청첩장 내용 대신 감사 인사만) ---------------- */
+  const CLOSE_AT = new Date(C.closeAt || "2027-03-10T00:00:00+09:00");
+  if (Date.now() >= CLOSE_AT.getTime()) {
+    document.title = `${C.groom.name}♥${C.bride.name}`;
+    document.body.innerHTML = `<style>
+      .closed{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+        background:#faf2ea;color:#694e32;text-align:center;padding:40px 24px;font-family:var(--ff-body)}
+      .closed .closed__s{font-family:var(--ff-script);color:#f28aa2;font-size:40px;margin:0;transform:rotate(-5deg)}
+      .closed h1{font:400 24px/1.5 var(--ff-title);letter-spacing:.2em;margin:6px 0 0}
+      .closed p{margin:0;font-size:14.5px;line-height:1.9;color:#7a6650}</style>
+      <main class="closed"><p class="closed__s">Thank you</p><h1>${esc(C.groom.name)} ♥ ${esc(C.bride.name)}</h1>
+      <p>축복해 주신 덕분에 결혼식을 잘 마쳤습니다.<br>함께해 주셔서 진심으로 감사합니다.</p></main>`;
+    return;
+  }
+
   /* ---------------- 시작 ---------------- */
   intro();
   hero();
