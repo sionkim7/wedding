@@ -173,37 +173,34 @@
       <div class="yard" id="yard">
        <div class="yard__inner">
         <div class="yard__stage" id="yardStage">
-          <svg class="yard__bg" viewBox="0 0 360 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+         <div class="yard__track" id="yardTrack">
+          <svg class="yard__bg" viewBox="0 0 1080 500" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f3e8"/><stop offset="1" stop-color="#f3f1e2"/></linearGradient>
               <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3ecc9"/><stop offset="1" stop-color="#d6e4b8"/></linearGradient>
+              <g id="cloud"><path d="M0 12 q2-14 16-12 q6-12 20-6 q12-4 14 8 q10 2 6 10 h-54 z" fill="#fff" stroke="#d7d2c6" stroke-width="1.4"/></g>
+              <g id="tree" stroke="#5a4632" stroke-width="1.6"><rect x="-4.5" y="12" width="9" height="52" rx="3" fill="#a98463"/><circle cx="0" cy="0" r="26" fill="#a9c98c"/><circle cx="-18" cy="22" r="16" fill="#9bbf7c"/><circle cx="20" cy="18" r="17" fill="#b5d39a"/></g>
+              <g id="bush" stroke="#5a4632" stroke-width="1.4"><circle cx="-10" cy="0" r="10" fill="#a9c98c"/><circle cx="8" cy="-2" r="12" fill="#b5d39a"/><circle cx="22" cy="3" r="8" fill="#9bbf7c"/></g>
             </defs>
-            <rect width="360" height="500" fill="url(#sky)"/>
-            <g fill="#fff" stroke="#d7d2c6" stroke-width="1.4">
-              <path d="M40 58 q2-14 16-12 q6-12 20-6 q12-4 14 8 q10 2 6 10 h-54 q-8 0-2-0 z"/>
-              <path d="M262 92 q2-12 14-10 q6-10 18-5 q10-3 12 7 q9 2 5 9 h-46 z"/>
-            </g>
-            <path d="M0 160 Q70 118 150 142 T360 132 V200 H0 Z" fill="#cfe0b4"/>
-            <path d="M0 176 Q90 146 190 164 T360 156 V210 H0 Z" fill="#c4d9a6"/>
-            <g stroke="#bda98c" stroke-width="1.2" fill="none"><path d="M0 96 Q90 138 180 104 Q270 70 360 104"/></g>
+            <rect width="1080" height="500" fill="url(#sky)"/>
+            <use href="#cloud" x="40" y="46"/><use href="#cloud" x="262" y="80"/><use href="#cloud" x="420" y="40"/><use href="#cloud" x="640" y="84"/><use href="#cloud" x="830" y="52"/><use href="#cloud" x="1000" y="96"/>
+            <path d="M0 158 Q120 118 250 146 T520 140 T800 136 T1080 150 V210 H0 Z" fill="#cfe0b4"/>
+            <path d="M0 176 Q140 150 300 166 T620 160 T900 162 T1080 168 V214 H0 Z" fill="#c4d9a6"/>
+            <path d="M360 96 Q450 138 540 104 Q630 70 720 104" stroke="#bda98c" stroke-width="1.2" fill="none"/>
             <g id="bulbs"></g>
-            <rect y="186" width="360" height="314" fill="url(#grass)"/>
-            <g fill="#eef3dc" opacity=".8"><rect y="236" width="360" height="22"/><rect y="292" width="360" height="26"/><rect y="356" width="360" height="30"/><rect y="428" width="360" height="34"/></g>
-            <!-- 나무 -->
-            <g stroke="#5a4632" stroke-width="1.6">
-              <rect x="22" y="150" width="9" height="52" rx="3" fill="#a98463"/>
-              <circle cx="26" cy="138" r="26" fill="#a9c98c"/><circle cx="8" cy="160" r="16" fill="#9bbf7c"/><circle cx="46" cy="156" r="17" fill="#b5d39a"/>
-              <rect x="330" y="156" width="9" height="46" rx="3" fill="#a98463"/>
-              <circle cx="334" cy="146" r="24" fill="#b5d39a"/><circle cx="352" cy="164" r="15" fill="#9bbf7c"/><circle cx="314" cy="164" r="14" fill="#a9c98c"/>
-            </g>
-            <!-- 러그 & 표지판 -->
-            <ellipse cx="180" cy="232" rx="78" ry="17" fill="#fbf4ea" stroke="#d5bfa3" stroke-width="1.6"/>
-            <ellipse cx="180" cy="232" rx="68" ry="12.5" fill="none" stroke="#e8d3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <rect y="186" width="1080" height="314" fill="url(#grass)"/>
+            <g fill="#eef3dc" opacity=".8"><rect y="236" width="1080" height="22"/><rect y="292" width="1080" height="26"/><rect y="356" width="1080" height="30"/><rect y="428" width="1080" height="34"/></g>
+            <use href="#tree" x="60" y="134"/><use href="#tree" x="250" y="128"/><use href="#tree" x="386" y="138"/><use href="#tree" x="694" y="140"/><use href="#tree" x="850" y="130"/><use href="#tree" x="1040" y="136"/>
+            <use href="#bush" x="150" y="198"/><use href="#bush" x="470" y="200"/><use href="#bush" x="610" y="202"/><use href="#bush" x="950" y="198"/>
+            <ellipse cx="540" cy="234" rx="78" ry="17" fill="#fbf4ea" stroke="#d5bfa3" stroke-width="1.6"/>
+            <ellipse cx="540" cy="234" rx="68" ry="12.5" fill="none" stroke="#e8d3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
             <g id="flowers"></g>
           </svg>
           <div class="yard__couple" id="yardCouple"></div>
           <div class="yard__guests" id="yardGuests"></div>
+          <div class="yard__chat" id="yardChat" hidden></div>
           <div class="yard__bubble" id="yardBubble" hidden></div>
+         </div>
         </div>
         <button class="yard__btn yard__expand" id="yardExpand" type="button" aria-label="크게 보기">
           <svg viewBox="0 0 24 24" width="16" height="16"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -212,9 +209,9 @@
           <svg viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
           <span id="yardCount">0</span>
         </button>
-        <button class="yard__arrow yard__arrow--prev" id="yardPrev" type="button" aria-label="이전 마당">‹</button>
-        <button class="yard__arrow yard__arrow--next" id="yardNext" type="button" aria-label="다음 마당">›</button>
-        <p class="yard__page" id="yardPage"></p>
+        <button class="yard__arrow yard__arrow--prev" id="yardPrev" type="button" aria-label="왼쪽 마당">‹</button>
+        <button class="yard__arrow yard__arrow--next" id="yardNext" type="button" aria-label="오른쪽 마당">›</button>
+        <p class="yard__hint" id="yardHint">‹ 넓은 마당은 옆으로 밀어서 구경해요 ›</p>
         <div class="yard__card">
           <span class="yard__badge">방명록 안내</span>
           <p class="yard__guide" id="yardGuide">이름과 한마디만 쓰면 바로 들어가요</p>
@@ -264,6 +261,7 @@
           <button type="button" data-tab="hair">머리</button>
           <button type="button" data-tab="outfit">옷</button>
           <button type="button" data-tab="acc">소품</button>
+          <button type="button" data-tab="pet">펫</button>
         </div>
         <div class="tabpane" id="makerPane"></div>
         <button class="btn-primary" id="makerSubmit" type="button" disabled>마당에 들어가기</button>

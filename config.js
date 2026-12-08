@@ -2,11 +2,11 @@
  * 청첩장 설정 파일 — 문구/일정/계좌 등은 여기서만 고치면 됩니다.
  *
  * apiBase
- *   - ""(빈 문자열)  : 로컬 서버(node server.js)의 /api 를 사용 → data/wedding.xlsx 에 저장
- *   - "https://script.google.com/macros/s/....../exec" : 구글 시트(Apps Script)에 저장 (공개 배포용)
+ *   - 구글 시트(Apps Script) 주소 : 방명록·참석여부가 구글 시트에 저장 (지금 공개 사이트가 쓰는 설정)
+ *   - ""(빈 문자열)               : 로컬 서버(node server.js)의 /api 사용 → data/wedding.xlsx 에 저장
  */
 window.WEDDING = {
-  apiBase: "",
+  apiBase: "https://script.google.com/macros/s/AKfycbyQEQ3K6xLCyaMMQzN5p2-v21FdEjabZYGA1y6NnzWiq-WOhbuagBtnpq3CJnZBRt1S/exec",
 
   groom: { name: "김시온", short: "시온", father: "김성노", mother: "이수복", relation: "차남" },
   bride: { name: "이정희", short: "정희", father: "이재성", mother: "김명순", relation: "장녀" },
