@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   const C = window.WEDDING;
-  const M = window.Minimi;
+  const M = window.Minimi || {};
   const API = window.WeddingAPI;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -819,7 +819,7 @@
   }
 
   /* ----- 미니미 만들기 ----- */
-  const mk = { cfg: M.defaults(), tab: "body", edit: false, delArm: false };
+  const mk = { cfg: M.defaults ? M.defaults() : {}, tab: "body", edit: false, delArm: false };
   const TAB = {
     body: { key: "body", list: M.BODIES },
     face: { key: "face", list: M.FACES, sw: { key: "skin", colors: M.SKINS } },
@@ -1035,8 +1035,10 @@
   venueSection();
   accounts();
   rsvp();
-  guestbook();
-  maker();
+  if ($("#guestbook")) {
+    guestbook();
+    maker();
+  }
   share();
   music();
   reveal();
