@@ -198,13 +198,13 @@ img { display: block; max-width: 100%; }
   gap: 10px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 0 15%;
+  padding: 0 7%;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 .gal__track::-webkit-scrollbar { display: none; }
 .gal__item {
-  flex: 0 0 70%;
+  flex: 0 0 100%;
   aspect-ratio: 3 / 4;
   scroll-snap-align: center;
   border: 0;
