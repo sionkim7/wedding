@@ -160,7 +160,7 @@
     track.innerHTML = list
       .map(
         (n, i) =>
-          `<div class="gal__item" data-i="${i}"><img src="images/gallery/${n}_s.webp" alt="" loading="${
+          `<div class="gal__item" data-i="${i}"><img src="images/gallery/${n}.webp" alt="" loading="${
             i < 2 ? "eager" : "lazy"
           }" draggable="false"></div>`
       )
