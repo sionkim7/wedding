@@ -725,3 +725,14 @@ textarea.input { height: auto; padding: 9px 12px; resize: none; line-height: 1.4
 
 .yard__arrow[hidden] { display: none !important; }
 .gb-list li { cursor: pointer; }
+
+/* 사진 확대·저장 막기 */
+.gal__track { touch-action: pan-x pan-y; }
+.hero__frame { touch-action: pan-y; }
+.gal__item img, .hero__svg {
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.gal__item { cursor: default; }
