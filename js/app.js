@@ -69,7 +69,7 @@
       setTimeout(() => el.remove(), 1000);
     };
     el.addEventListener("click", done);
-    setTimeout(done, 3100);
+    setTimeout(done, 1700);
   }
 
   /* ---------------- 메인 ---------------- */
@@ -985,14 +985,40 @@
     const btn = $("#musicBtn");
     const audio = new Audio(C.music);
     audio.loop = true;
-    audio.volume = 0.6;
+    audio.volume = 0.45; // 파일 자체도 작게 만들어 둠 (아이폰은 volume 을 무시)
+    audio.preload = "auto";
     btn.hidden = false;
-    btn.addEventListener("click", () => {
+    let userOff = false;
+    const setOn = (on) => btn.classList.toggle("is-on", on);
+    const play = () => audio.play().then(() => setOn(true)).catch(() => setOn(false));
+    // 휴대폰은 소리 자동재생을 막아서, 처음 화면을 누르는 순간 재생
+    const kick = () => {
+      ["pointerup", "touchend", "click", "keydown"].forEach((ev) => document.removeEventListener(ev, kick, true));
+      if (!userOff && audio.paused) play();
+    };
+    ["pointerup", "touchend", "click", "keydown"].forEach((ev) => document.addEventListener(ev, kick, true));
+    play();
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (audio.paused) {
-        audio.play().then(() => btn.classList.add("is-on")).catch(() => toast("음악을 재생하지 못했어요"));
+        userOff = false;
+        play();
       } else {
+        userOff = true;
         audio.pause();
-        btn.classList.remove("is-on");
+        setOn(false);
+      }
+    });
+    // 다른 앱으로 나가면 멈췄다가 돌아오면 이어서
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (!audio.paused) {
+          audio.pause();
+          audio._resume = true;
+        }
+      } else if (audio._resume && !userOff) {
+        audio._resume = false;
+        play();
       }
     });
   }
