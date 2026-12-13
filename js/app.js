@@ -160,9 +160,9 @@
     track.innerHTML = list
       .map(
         (n, i) =>
-          `<button class="gal__item" type="button" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="images/gallery/${n}_s.webp" alt="" loading="${
+          `<div class="gal__item" data-i="${i}"><img src="images/gallery/${n}_s.webp" alt="" loading="${
             i < 2 ? "eager" : "lazy"
-          }" draggable="false"></button>`
+          }" draggable="false"></div>`
       )
       .join("");
     const items = $$(".gal__item", track);
@@ -191,9 +191,9 @@
     track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
     prev.addEventListener("click", () => go(cur - 1));
     next.addEventListener("click", () => go(cur + 1));
-    track.addEventListener("click", (e) => {
-      const b = e.target.closest(".gal__item");
-      if (b) lightbox(Number(b.dataset.i));
+    // 사진 크게 보기·길게 눌러 저장 막기
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target.closest(".gal, .hero__frame")) e.preventDefault();
     });
     update();
   }
